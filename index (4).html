@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#071426">
+<title>ABC STOCK — O Desafio da Logística</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E📦%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style (1).css">
+</head>
+<body>
+<div id="loader" role="status" aria-live="polite">
+  <div class="ld-wrap">
+    <div class="brand ld-brand">ABC <span>STOCK</span></div>
+    <div class="ld-sub">O DESAFIO DA LOGÍSTICA</div>
+    <div class="ld-belt"><i class="ld-crate"></i><i class="ld-crate c2"></i><i class="ld-crate c3"></i></div>
+    <div class="ld-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ld-fill" id="ldFill"></div></div>
+    <div class="ld-info"><span id="ldText">Iniciando sistema...</span><b id="ldPct">0%</b></div>
+    <button class="ld-skip" id="ldSkip" type="button">Pular</button>
+  </div>
+</div>
+<header>
+  <div class="brand">ABC <span>STOCK</span></div>
+  <div class="top-right"><span class="pill">🏆 Líder: <b id="best">—</b></span><button class="pill link" id="soundBtn" type="button" aria-label="Ligar ou desligar o som">🔊</button><button class="pill link" id="rankTopBtn" type="button">📊 Ranking</button><span class="pill hide-sm">TREINAMENTO LOGÍSTICO</span></div>
+</header>
+<main>
+<section id="home">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Simulador de gestão de estoque</div>
+      <h1>O DESAFIO<br>DA <span>LOGÍSTICA.</span></h1>
+      <p class="lead">Assuma o controle do centro de distribuição. Analise mercadorias, calcule sua importância e domine a classificação ABC para manter o estoque organizado e eficiente.</p>
+      <div class="actions"><button class="primary" id="startBtn">INICIAR MISSÃO →</button><button class="secondary" id="howBtn">Como jogar</button><button class="secondary" id="rankBtn">🏆 Ver ranking</button></div>
+    </div>
+    <div class="scene" aria-label="Ilustração de um armazém em 3D">
+      <div class="warehouse"><div class="rack left"></div><div class="rack right"></div>
+        <i class="box3d b1"></i><i class="box3d b2"></i><i class="box3d b3"></i><i class="box3d b4"></i><i class="box3d b5"></i><i class="box3d b6"></i><i class="box3d b7"></i><i class="box3d b8"></i>
+        <div class="forklift"><i class="wheel one"></i><i class="wheel two"></i></div><div class="floor"></div>
+      </div>
+    </div>
+  </div>
+  <div class="section-title"><h2>Entenda as três classes</h2><p>Regra de referência: 80% / 15% / 5%</p></div>
+  <div class="cards">
+    <article class="info-card class-a"><h3>🔴 Classe A</h3><p>Itens de maior impacto no valor total do estoque. Exigem acompanhamento e controle mais rigorosos. Referência: cerca de 80% do valor acumulado.</p></article>
+    <article class="info-card class-b"><h3>🟡 Classe B</h3><p>Itens de importância intermediária. Precisam de controle regular e atenção equilibrada. Referência: cerca de 15% seguintes.</p></article>
+    <article class="info-card class-c"><h3>🟢 Classe C</h3><p>Itens de menor impacto financeiro individual no total. Podem ter controles mais simples. Referência: cerca de 5% finais.</p></article>
+  </div>
+</section>
+
+<section id="lobby" class="hidden">
+  <div class="panel">
+    <div class="eyebrow">Identificação do jogador</div>
+    <h2>Quem vai jogar?</h2>
+    <label for="playerName" class="muted">Digite seu nome e sobrenome. Ele aparece no ranking da competição.</label>
+    <input id="playerName" class="name-input" type="text" maxlength="30" autocomplete="off" placeholder="Ex.: Ana Souza">
+    <div class="name-msg" id="nameMsg" aria-live="polite"></div>
+    <p class="note">⚠️ No ranking vale a <b>primeira tentativa</b> em cada desafio. Depois dela, você pode repetir à vontade para treinar.</p>
+  </div>
+  <div class="section-title"><h2>Escolha o desafio</h2><p>Faça 60% ou mais para liberar o próximo nível</p></div>
+  <div class="cards modes" id="modes"></div>
+  <div class="actions"><button class="secondary" data-go="home">← Início</button><button class="secondary" data-go="ranking">🏆 Ver ranking</button><button class="secondary" id="tutBtn">🎓 Ver tutorial</button></div>
+</section>
+
+<section id="game" class="hidden">
+  <div class="game-head">
+    <div><div class="eyebrow" id="levelEyebrow"></div><h2 style="margin:6px 0 0" id="levelTitle"></h2></div>
+    <div class="stats"><div class="stat">PONTOS<strong id="score">0</strong></div><div class="stat">TEMPO<strong id="timer">00:00</strong></div><div class="stat">PRODUTOS<strong id="counter">0/10</strong></div><div class="shelves" aria-label="Itens colocados em cada prateleira"><span class="shelf a" data-shelf="A">A <b>0</b></span><span class="shelf b" data-shelf="B">B <b>0</b></span><span class="shelf c" data-shelf="C">C <b>0</b></span><span id="combo" aria-live="polite"></span></div></div>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="mission-grid">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Produtos recebidos</h3><span class="pill" style="font-size:.8rem">Valor anual = quantidade no ano × preço unitário</span></div>
+      <p class="muted" id="levelHelp"></p>
+      <div class="legend"><span>🔴 A · maior impacto</span><span>🟡 B · intermediário</span><span>🟢 C · menor impacto</span></div>
+      <div class="product-list" id="products"></div>
+      <div class="actions-row"><button class="secondary" data-go="lobby">← Desafios</button><button class="secondary" id="restartBtn">Reiniciar nível</button><button class="primary" id="finishBtn" disabled>Finalizar missão</button></div>
+      <div id="feedback" aria-live="polite"></div>
+    </div>
+    <aside class="panel side-panel"><details id="helpBox" open>
+      <summary>📋 Como calcular e classificar</summary>
+      <p><strong>Como calcular:</strong><br>Quantidade anual × preço unitário = valor anual de consumo.</p>
+      <p><strong>Como classificar:</strong><br>1. Ordene do maior valor para o menor.<br>2. Some os valores progressivamente.<br>3. Calcule o percentual acumulado (já incluindo o item).<br>4. Até 80% = A · até 95% = B · acima de 95% = C.</p>
+      <div class="feedback" style="background:#102f49;border:1px solid #276087;color:#c7eaff">Dica: um produto barato pode ser classe A se sua quantidade consumida for muito alta.</div>
+    </details></aside>
+  </div>
+</section>
+
+<section id="result" class="hidden">
+  <div class="panel result">
+    <div class="eyebrow">Relatório da missão</div><h2>Expediente concluído!</h2><p class="muted" id="resultWho"></p>
+    <div class="score" id="finalScore">0</div><div class="muted">PONTOS</div>
+    <div class="result-grid"><div><strong id="correct">0</strong><span>Acertos</span></div><div><strong id="wrong">0</strong><span>Erros</span></div><div><strong id="finalTime">00:00</strong><span>Tempo</span></div></div>
+    <div class="stars" id="stars"></div><div class="grade" id="grade"></div><div class="record" id="record"></div><p id="resultMessage"></p>
+    <div class="report">
+      <h3>🎓 Entenda cada resposta</h3>
+      <div class="filters" id="filters"><button type="button" data-f="all">Todas</button><button type="button" data-f="no">Só os erros</button><button type="button" data-f="ok">Só os acertos</button></div>
+      <div id="explain"></div>
+      <h3 style="margin-top:22px">📊 Gabarito: Curva ABC</h3><div class="table-wrap"><table id="abcTable"></table></div>
+      <h3 style="margin-top:22px">📈 Gráfico de Pareto</h3><div id="chart"></div>
+    </div>
+    <div class="actions" style="justify-content:center"><button class="primary" id="nextBtn">Próximo nível →</button><button class="secondary" id="againBtn">Treinar de novo</button><button class="secondary" data-go="lobby">Desafios</button><button class="secondary" data-go="ranking">🏆 Ranking</button></div>
+  </div>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="game-head">
+    <div><div class="eyebrow">Jogo bônus</div><h2 style="margin:6px 0 0">Quiz Curva ABC</h2></div>
+    <div class="stats"><div class="stat">ACERTOS<strong id="qScore">0</strong></div><div class="stat">TEMPO<strong id="qTimer">00:00</strong></div><div class="stat">PERGUNTA<strong id="qCounter">1/12</strong></div></div>
+  </div>
+  <div class="progress"><div id="qBar"></div></div>
+  <div class="panel" id="qBox"></div>
+  <div class="actions"><button class="secondary" data-go="lobby">← Desafios</button></div>
+</section>
+
+<section id="ranking" class="hidden">
+  <div class="panel">
+    <div class="eyebrow">Competição</div><h2 id="rankTitle">🏆 Ranking</h2>
+    <p class="muted">Ordenado pelo total de acertos; no empate, vence o menor tempo. Conta apenas a primeira tentativa em cada desafio. O ranking fica salvo neste navegador.</p>
+    <div id="podium"></div>
+    <div class="table-wrap"><table id="rankTable"></table></div>
+    <div class="actions"><button class="primary" data-go="lobby">Jogar</button><button class="secondary" id="csvBtn">Baixar planilha (CSV)</button><button class="secondary hidden" id="clearBtn">Zerar ranking</button><button class="secondary" data-go="home">Início</button></div>
+  </div>
+</section>
+</main>
+<footer>ABC STOCK · Projeto educativo de logística · Curva ABC</footer>
+
+<div class="modal-backdrop hidden" id="howModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal"><h2 id="modalTitle">Como jogar</h2>
+    <p>Digite seu nome, escolha um desafio e classifique cada produto nas classes A, B ou C.</p>
+    <ol><li><b>Nível 1:</b> 10 produtos, com o valor anual já calculado.</li><li><b>Nível 2:</b> 12 produtos, você calcula o valor anual.</li><li><b>Nível 3:</b> 15 produtos com consumo por mês, trimestre, semestre ou ano. Converta tudo para o ano!</li><li><b>Quiz:</b> 12 perguntas sobre a Curva ABC.</li></ol>
+    <p>Classifique pelo percentual acumulado: A até 80%, B até 95%, C no restante. São 100 pontos por acerto, que viram <b>200 a partir do 3º acerto seguido</b> 🔥, e nos níveis você perde 25 por erro. Ganhe até 3 estrelas: 60%, 80% e 100% de acertos. Os percentuais podem variar conforme a política da empresa.</p>
+    <button class="primary" id="closeModal">Entendi!</button>
+  </div>
+</div>
+<div class="modal-backdrop hidden" id="tutModal" role="dialog" aria-modal="true" aria-labelledby="tutTitle"><div class="modal"><h2 id="tutTitle"></h2><div id="tutBody"></div><div class="name-msg" id="tutMsg" aria-live="polite"></div><button type="button" class="ld-skip" id="tutSkip">Pular tutorial</button></div></div>
+<div class="modal-backdrop hidden" id="passModal" role="dialog" aria-modal="true" aria-labelledby="passTitle"><form class="modal" id="passForm"><h2 id="passTitle">🔒 Área do professor</h2><p>Zerar apaga o ranking, as estrelas e os níveis liberados deste aparelho. Não dá para desfazer.</p><label for="passInput">Senha do professor</label><input id="passInput" class="name-input" type="password" autocomplete="off"><div class="name-msg" id="passMsg" aria-live="polite"></div><div class="actions"><button type="submit" class="primary">Zerar ranking</button><button type="button" class="secondary" id="passCancel">Cancelar</button></div></form></div>
+<script src="script (1).js"></script>
+</body>
+</html>
