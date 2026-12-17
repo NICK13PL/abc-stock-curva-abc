@@ -99,7 +99,7 @@ td.ok{color:var(--green);font-weight:800}td.no{color:var(--red);font-weight:800}
 .ld-skip{margin-top:22px;background:transparent;color:#8299ad;font-size:.8rem;text-decoration:underline}
 .ld-skip:hover{color:#fff}
 
-/* Níveis, ranking, explicações e quiz */
+
 .muted{color:var(--muted);font-size:.9rem;line-height:1.55}
 button.link{color:var(--text);font-size:.85rem}
 .name-input{display:block;width:100%;max-width:420px;margin-top:10px;padding:13px 15px;font:inherit;border-radius:12px;background:#0b1d30;color:var(--text);border:1px solid var(--line)}
@@ -129,7 +129,7 @@ tr.me td{background:#17344f}
 @media(max-width:620px){.cards.modes{grid-template-columns:1fr}.hide-sm{display:none}.top-right{gap:7px}header .brand{font-size:1rem}}
 @media(max-width:520px){.top-right .pill:first-child{display:inline-block}}
 
-/* ===== Celular, tablet e netbook ===== */
+
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .primary,.secondary,.filters button,.q-opt{min-height:46px}
@@ -142,10 +142,10 @@ details[open] summary{margin-bottom:8px}
 main{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
 #loader{overflow:auto}
 
-/* Telas de toque: sem efeito de "passar o mouse" que fica preso */
+
 @media(hover:none){.product:hover,.info-card:hover,.primary:hover{transform:none}}
 
-/* Celular, tablet em pé e telas baixas */
+
 @media(max-width:899px),(max-height:650px){
  header{position:static}
  body::before{background:#061323}
@@ -161,7 +161,7 @@ main{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env
  .mission-grid{grid-template-columns:minmax(0,1fr)}
  .side-panel{order:-1}
 }
-/* Netbook e tablet deitado */
+
 @media(min-width:900px) and (max-width:1100px){.mission-grid{grid-template-columns:minmax(0,1fr) 250px}}
 @media(min-width:900px) and (max-height:650px){
  main{padding-top:16px}
@@ -169,13 +169,13 @@ main{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env
  h1{font-size:3.2rem}
  .scene{height:290px}
 }
-/* Tablet em pé */
+
 @media(min-width:600px) and (max-width:899px){
  .cards:not(.modes){grid-template-columns:repeat(3,1fr)}
  .cards.modes{grid-template-columns:repeat(2,1fr)}
  .product-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-/* Celular */
+
 @media(max-width:599px){
  header{flex-wrap:wrap;gap:8px;padding:10px 13px}
  .top-right{flex-wrap:wrap;font-size:.8rem}
@@ -191,7 +191,7 @@ main{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env
  .result{padding:20px 10px}
  .result-grid{grid-template-columns:repeat(3,1fr);gap:8px}
  .why{padding:12px}
- /* ranking vira cartões, sem rolar para o lado */
+
  #rankTable{min-width:0;display:block}
  #rankTable thead{display:none}
  #rankTable tbody{display:block}
@@ -202,13 +202,13 @@ main{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env
  #rankTable td[colspan]{grid-column:1/-1}
  #rankTable td[data-label]::before{content:attr(data-label);display:block;font-size:.68rem;color:var(--muted)}
 }
-/* Celular deitado */
+
 @media(orientation:landscape) and (max-height:500px){
  .product-list{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ld-sub{margin-bottom:8px}.ld-skip{margin-top:6px}
 }
 
-/* ===== Combo, prateleiras, estrelas e animações ===== */
+
 .stats{justify-content:flex-end}
 .shelves{flex-basis:100%;display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;font-size:.8rem}
 .shelf{padding:4px 12px;border-radius:8px;border:1px solid;border-bottom-width:4px;background:#0b1d30}
